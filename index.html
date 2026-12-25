@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Большой Запас — Бытовая химия 5 л со склада в Москве и МО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">5Л</span>
+        <span class="brand-text">
+          <strong>Большой Запас</strong>
+          <small>Склад в Москве · Москва и МО</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основное меню">
+        <a href="#home" class="nav-link active" data-nav="home">Каталог</a>
+        <a href="#opt" class="nav-link" data-nav="opt">Мелкий опт (B2B)</a>
+        <a href="#delivery" class="nav-link" data-nav="delivery">Доставка и оплата</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Открыть корзину">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-trigger-sum" id="headerCartSum">Корзина</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- PAGE: HOME / CATALOG -->
+    <section class="page active" id="page-home">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="hero-pill">В наличии на складе в Москве · от 1 канистры</div>
+            <h1>Бытовая химия в&nbsp;канистрах&nbsp;5&nbsp;л без&nbsp;переплаты</h1>
+            <p class="hero-sub">
+              Для семьи, дачи и бизнеса — в 2–3 раза дешевле маленьких флаконов из супермаркета.
+              Привезём до двери по Москве и области, оплата при получении.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#catalog-anchor" class="btn btn-primary">Выбрать в каталоге</a>
+              <button type="button" class="btn btn-soft" data-nav="opt">Опт от 5 канистр</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-num">0 ₽</span>
+              <span class="stat-label">Доставка по Москве от 3 500 ₽</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">1 день</span>
+              <span class="stat-label">Привозим по Москве и МО</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">−15–20%</span>
+              <span class="stat-label">Оптовая цена от 5 канистр</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">СБП / нал</span>
+              <span class="stat-label">Оплата только при получении</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog Section -->
+      <div class="container catalog-section" id="catalog-anchor">
+        <div class="catalog-top">
+          <div>
+            <h2>Хиты продаж — канистры 5 л</h2>
+            <p class="section-hint">Нажмите на товар, чтобы посмотреть расход и цены от 5 и 20 штук</p>
+          </div>
+          <div class="price-mode-toggle" role="group" aria-label="Режим цен">
+            <button type="button" class="mode-btn active" data-price-mode="retail">Розница (1–4 шт)</button>
+            <button type="button" class="mode-btn" data-price-mode="opt">Опт (от 5 шт)</button>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-chips" id="categoryChips">
+            <button type="button" class="chip active" data-cat="all">Все (5)</button>
+            <button type="button" class="chip" data-cat="laundry">Стирка</button>
+            <button type="button" class="chip" data-cat="dishes">Посуда</button>
+            <button type="button" class="chip" data-cat="kitchen">Кухня и уборка</button>
+            <button type="button" class="chip" data-cat="soap">Мыло и уход</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Поиск: Persil, Fairy, Azelit..." />
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Telegram Channel Banner (Avito -> Site -> Telegram funnel) -->
+        <div class="tg-banner">
+          <div class="tg-banner-copy">
+            <span class="tg-tag">Telegram-канал склада</span>
+            <h3>Новые привозы и закрытые цены для своих</h3>
+            <p>
+              Выкладываем свежие поступления со склада и акции раньше, чем на Авито.
+              Без комиссий площадок — постоянным покупателям скидка с первого заказа.
+            </p>
+          </div>
+          <div class="tg-banner-actions">
+            <button type="button" class="btn btn-tg" id="tgChannelBtn">Перейти в Telegram-канал</button>
+            <span class="tg-note">Подписчикам — напоминание, когда пора пополнить запас</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: B2B / WHOLESALE -->
+    <section class="page" id="page-opt">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="hero-pill">Для бизнеса и совместных закупок</span>
+          <h1>Мелкий опт по Москве и области</h1>
+          <p class="section-hint">
+            Снабжаем кафе, клининговые компании, автомойки, салоны красоты, хостелы и офисы.
+            Не нужно заказывать фуру — оптовые цены начинаются от 5 любых канистр.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <div class="tier-badge">Розница</div>
+            <div class="tier-vol">1 – 4 канистры</div>
+            <p>Базовая цена склада. Выгоднее розничных сетей и маркетплейсов.</p>
+            <ul>
+              <li>Самовывоз в день заказа</li>
+              <li>Доставка по Москве от 3 500 ₽ бесплатно</li>
+            </ul>
+          </div>
+          <div class="tier-card tier-featured">
+            <div class="tier-badge">Мелкий опт</div>
+            <div class="tier-vol">от 5 канистр</div>
+            <p>Автоматическая скидка 15–20% в корзине. Можно миксовать разные позиции.</p>
+            <ul>
+              <li>Бесплатная доставка по Москве</li>
+              <li>Отгрузка в день заказа или на завтра</li>
+              <li>Оплата при получении или по счёту</li>
+            </ul>
+          </div>
+          <div class="tier-card">
+            <div class="tier-badge">Крупный опт</div>
+            <div class="tier-vol">от 20 канистр</div>
+            <p>Индивидуальный прайс и закреплённый менеджер. Регулярные поставки по графику.</p>
+            <ul>
+              <li>Дополнительная скидка до 10% от опта</li>
+              <li>Доставка по Москве и всей МО</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="opt-form-card">
+          <div>
+            <h2>Получить оптовый прайс в Telegram</h2>
+            <p class="section-hint">Пришлём актуальный прайс-лист (обновляется напрямую из нашей таблицы склада) в течение 10 минут.</p>
+          </div>
+          <form id="optForm" class="opt-form">
+            <input type="text" id="optName" placeholder="Ваше имя или название компании" required />
+            <input type="tel" id="optPhone" placeholder="Телефон или @telegram" required />
+            <select id="optVolume">
+              <option value="5-15 канистр">Примерный объём: 5–15 канистр</option>
+              <option value="20-50 канистр">Примерный объём: 20–50 канистр</option>
+              <option value="Регулярные поставки">Нужны регулярные поставки для бизнеса</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Запросить прайс</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: DELIVERY -->
+    <section class="page" id="page-delivery">
+      <div class="container subpage">
+        <div class="subpage-head">
+          <span class="hero-pill">Москва, Подмосковье и отправка по РФ</span>
+          <h1>Доставка, самовывоз и оплата</h1>
+          <p class="section-hint">Тяжёлые канистры не нужно тащить самому — донесём до двери или аккуратно загрузим в багажник.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Доставка по Москве (в пределах МКАД)</h3>
+            <p><strong>Бесплатно</strong> при заказе от 3 500 ₽ (обычно это 3–4 канистры).</p>
+            <p>При заказе до 3 500 ₽ — 390 ₽. Привозим в день заказа или на следующий день в удобное окно.</p>
+          </div>
+          <div class="info-card">
+            <h3>Московская область</h3>
+            <p>Доставка собственным курьером от 490 ₽ (зависит от удалённости от МКАД) или через Яндекс Доставку в тот же день.</p>
+            <p>Для оптовых заказов от 10 000 ₽ по ближайшему Подмосковью — бесплатно.</p>
+          </div>
+          <div class="info-card">
+            <h3>Самовывоз со склада</h3>
+            <p>Бесплатно, без минимальной суммы. Соберём ваш заказ за 15 минут после подтверждения в Telegram или по телефону.</p>
+            <p>Удобный подъезд на машине, поможем погрузить канистры.</p>
+          </div>
+          <div class="info-card">
+            <h3>Оплата без предоплаты</h3>
+            <p>Никаких рисков: сначала проверяете канистры при получении, потом оплачиваете переводом по СБП или наличными.</p>
+            <p>В регионы РФ отправляем через СДЭК, ПЭК или Авито Доставку по согласованию.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Большой Запас</strong> — бытовая химия 5 л в Москве и МО
+      </div>
+      <div class="footer-meta">
+        Прототип сайта-каталога · Заказы автоматически уходят в Telegram и таблицу учёта
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Мобильное меню">
+    <button type="button" class="mnav-item active" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Каталог</span>
+    </button>
+    <button type="button" class="mnav-item" data-nav="opt">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>Опт B2B</span>
+    </button>
+    <button type="button" class="mnav-item" data-nav="delivery">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span>Доставка</span>
+    </button>
+    <button type="button" class="mnav-item" id="mobileCartBtn">
+      <span class="mnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="mnav-badge" id="mobileCartCount">0</span>
+      </span>
+      <span>Корзина</span>
+    </button>
+  </nav>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-dialog product-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Закрыть">&times;</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Корзина">
+      <div class="drawer-header">
+        <div>
+          <h2>Ваш заказ</h2>
+          <small id="cartModeStatus">Розничные цены · от 5 канистр включится опт</small>
+        </div>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="delivery-progress" id="deliveryProgress"></div>
+
+      <div class="drawer-body" id="cartItems"></div>
+
+      <div class="drawer-footer" id="cartFooter">
+        <div class="cart-summary" id="cartSummary"></div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row-2">
+            <input type="text" id="custName" placeholder="Ваше имя" required />
+            <input type="tel" id="custPhone" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <select id="custDelivery">
+            <option value="Доставка по Москве">Доставка по Москве (в пределах МКАД)</option>
+            <option value="Доставка по МО">Доставка по Московской области</option>
+            <option value="Самовывоз со склада">Самовывоз со склада (бесплатно)</option>
+          </select>
+          <input type="text" id="custAddress" placeholder="Адрес или комментарий (удобное время)" />
+          <button type="submit" class="btn btn-tg btn-block">Отправить заказ в Telegram</button>
+          <p class="checkout-note">Без предоплаты — менеджер подтвердит наличие и время доставки</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation / Telegram Preview Modal -->
+  <div class="modal-backdrop" id="orderConfirmModal" aria-hidden="true">
+    <div class="modal-dialog confirm-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Закрыть">&times;</button>
+      <div class="confirm-icon">✓</div>
+      <h2 id="confirmTitle">Заявка сформирована</h2>
+      <p class="confirm-sub" id="confirmSub">
+        В рабочем сайте это сообщение автоматически улетает в общую Telegram-группу (вам и Алексею) и записывается в Google Таблицу заказов:
+      </p>
+      <pre class="tg-preview-box" id="tgPreviewText"></pre>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary" id="copyOrderBtn">Скопировать текст заявки</button>
+        <button type="button" class="btn btn-soft" id="doneOrderBtn">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
